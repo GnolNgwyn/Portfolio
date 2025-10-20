@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0d0f14" />
+  <title>Long — Portfolio 2025</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@400;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <style>
+    :root{
+      --bg: #0d0f14; /* nền tối xanh than */
+      --bg-soft: #131826;
+      --text: #e6e6ea;
+      --muted: #a6a8b1;
+      --accent: #8ee3ff; /* xanh cyan */
+      --accent-2: #66a6ff; /* xanh dương */
+      --brand: #f5e6b3; /* vàng nhạt hợp với Grenze Gotisch */
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+    }
+    html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;scroll-behavior:smooth}
+
+    /* Custom Scrollbar */
+    html{scrollbar-width:thin;scrollbar-color: var(--accent-2) var(--bg)}
+    ::-webkit-scrollbar{width:11px;height:11px}
+    ::-webkit-scrollbar-track{background:var(--bg);border-radius:20px}
+    ::-webkit-scrollbar-thumb{background: linear-gradient(180deg,var(--accent),var(--accent-2));border-radius:20px;border:3px solid var(--bg)}
+
+    /* Preloader */
+    #preloader{position:fixed;inset:0;background:radial-gradient(1200px 600px at 20% 20%, #1a2238, #0d0f14);display:grid;place-items:center;z-index:9999;transition:opacity .6s ease, visibility .6s ease}
+    #preloader.hidden{opacity:0;visibility:hidden}
+    .loader-card{display:flex;flex-direction:column;align-items:center;gap:1rem;padding:2rem 2.5rem;background:#0f1422;border:1px solid #1f2a44;border-radius:20px;box-shadow:var(--shadow)}
+    .logo-mark{font-family:'Grenze Gotisch', serif;font-weight:900;font-size:48px;line-height:1;color:var(--brand);letter-spacing:1px}
+    .bar{width:260px;height:10px;background:#1b2133;border-radius:99px;overflow:hidden}
+    .bar > span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));animation:load 1.4s ease forwards}
+    @keyframes load{to{width:100%}}
+
+    /* Navbar */
+    .navbar{--bs-navbar-padding-y: .75rem;background: rgba(13,15,20, .7);backdrop-filter: blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .navbar-brand{font-family:'Grenze Gotisch', serif;color:var(--brand);font-size:1.6rem;letter-spacing:.5px}
+    .nav-link{color:var(--muted)}
+    .nav-link.active, .nav-link:hover{color:var(--accent)}
+
+    /* Hero (Panner) */
+    #hero{position:relative;min-height:100svh;display:flex;align-items:center}
+    .hero-wrap{position:relative;width:100%}
+    .hero-bg{position:absolute;inset:0;background:radial-gradient(1000px 600px at 80% 10%, #1d2742 0%, transparent 60%), radial-gradient(1000px 600px at 5% 90%, #152034 0%, transparent 60%)}
+    .hero-title{font-family:'Grenze Gotisch', serif;font-weight:900;font-size:clamp(3rem, 8vw, 10rem);letter-spacing:.06em;line-height:.9;color:#fff;opacity:.95}
+    .hero-accent{position:absolute;right:2vw;bottom:-.6rem;font-family:'Grenze Gotisch', serif;text-transform:uppercase;letter-spacing:.3em;font-weight:700;font-size:clamp(1rem,2.2vw,2rem);color:var(--brand)}
+    .hero-year{position:absolute;top:1rem;right:1.25rem;font-family:'Grenze Gotisch', serif;font-size:clamp(1.2rem,2.5vw,2.2rem);color:var(--accent-2);opacity:.9}
+    .hero-sub{max-width:720px;color:var(--muted)}
+
+    /* Responsive positioning for hero */
+    @media (max-width: 992px){
+      .hero-title{font-size:clamp(2.6rem,12vw,6.6rem)}
+      .hero-accent{right:clamp(12px,4vw,24px);bottom:-.3rem;font-size:clamp(.9rem,3.5vw,1.4rem);letter-spacing:.22em}
+      .hero-year{right:clamp(12px,4vw,24px)}
+    }
+    @media (max-width: 576px){
+      .hero-accent{position:static;display:block;text-align:right;margin-top:.5rem}
+    }
+
+    .badge-soft{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#fff}
+
+    /* Sections */
+    section{padding:80px 0}
+    .section-title{font-family:'Grenze Gotisch', serif;color:var(--brand);font-size:clamp(1.6rem,3vw,2.4rem);margin-bottom:.5rem}
+    .section-hr{height:2px;background:linear-gradient(90deg,var(--accent),transparent);border:0;margin:0 0 2rem}
+
+    /* About */
+    .about-card{background:linear-gradient(180deg,#0f1422,#0d0f14);border:1px solid #222a40;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .about-img{width:100%;aspect-ratio:1/1.1;object-fit:cover;border-radius:var(--radius);border:1px solid #283458;filter:saturate(.95)}
+    .chip{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem .7rem;border-radius:999px;background:#141c2e;border:1px solid #253151;color:#cfe7ff;font-size:.85rem}
+
+    /* Skills */
+    .skill-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#121a2b;border:1px solid #223154;transition:transform .2s}
+    .skill-icon:hover{transform:translateY(-3px)}
+
+    /* Timeline */
+    .timeline{position:relative}
+    .timeline::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:2px;background:linear-gradient(var(--accent-2), transparent)}
+    .tl-item{position:relative;padding-left:40px;margin-bottom:24px}
+    .tl-item::before{content:"";position:absolute;left:6px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--accent)}
+
+    /* Gallery (Masonry via CSS columns) */
+    .gallery{column-count:1;column-gap:18px}
+    @media (min-width:576px){.gallery{column-count:2}}
+    @media (min-width:992px){.gallery{column-count:3}}
+    .g-item{position:relative;display:inline-block;margin:0 0 18px;width:100%;break-inside:avoid;border-radius:14px;overflow:hidden;border:1px solid #223154;background:#101725;cursor:zoom-in;transition:transform .25s ease, box-shadow .25s ease}
+    .g-item:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+    .g-item img{width:100%;height:auto;display:block}
+    .g-label{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.45);color:#fff;padding:.25rem .55rem;border-radius:10px;font-size:.75rem;border:1px solid rgba(255,255,255,.2)}
+
+    /* Contact icons */
+    .contact-icon{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:#101725;border:1px solid #243352;transition:transform .2s, background .2s}
+    .contact-icon:hover{transform:translateY(-3px);background:#0f1525}
+
+    /* Reveal animations */
+    [data-animate]{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease}
+    [data-animate].in-view{opacity:1;transform:none}
+
+    /* Footer / Thank you */
+    .thankyou{padding:120px 0;background:radial-gradient(1000px 500px at 10% 0%, #151e34, transparent), radial-gradient(1000px 700px at 100% 100%, #0f1627, transparent)}
+    .scroll-top{position:fixed;right:16px;bottom:16px;z-index:999;background:linear-gradient(135deg,var(--accent),var(--accent-2));border:0;border-radius:12px;padding:.6rem .8rem;color:#0c0f18;box-shadow:var(--shadow)}
+
+    /* Utility */
+    .shadow-soft{box-shadow:var(--shadow)}
+
+    /* Lightbox autosize to image */
+    .lightbox-dialog{max-width:none}
+    #lightbox .modal-body{padding:0;display:grid;place-items:center}
+    #lightboxImg{display:block;max-width:calc(100vw - 48px);max-height:calc(100vh - 48px);height:auto;cursor:zoom-out}
+  </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="100" tabindex="0">
+
+  <!-- Preloader -->
+  <div id="preloader" aria-hidden="true">
+    <div class="loader-card">
+      <div class="logo-mark" aria-label="Long Logo">L</div>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span></span></div>
+      <small class="text-secondary">Loading portfolio…</small>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav id="mainNav" class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#hero">HoangLong</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent" aria-controls="navContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <!-- <div class="collapse navbar-collapse" id="navContent">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div> -->
+    </div>
+  </nav>
+
+  <!-- Hero / Panner -->
+  <header id="hero" class="position-relative">
+    <div class="hero-bg"></div>
+    <div class="container hero-wrap py-5" data-animate>
+      <div class="hero-year">2025</div>
+      <span class="badge badge-soft rounded-pill px-3 py-2 mb-3">Graphic Designer • Student</span>
+      <h1 class="hero-title mb-3">PORTFOLIO</h1>
+      <div class="hero-accent">GRAPHIC&nbsp;DESIGN</div>
+      <p class="hero-sub lead">Xin chào! Đây là không gian trưng bày các dự án đồ hoạ của mình — nơi mình kết hợp tư duy bố cục, màu sắc và câu chuyện thương hiệu để tạo nên trải nghiệm thị giác rõ ràng, cảm xúc và có mục tiêu.</p>
+      <div class="mt-4 d-flex gap-3">
+        <a href="#projects" class="btn btn-lg btn-outline-light rounded-3">Xem dự án</a>
+        <a href="#contact" class="btn btn-lg rounded-3" style="background:linear-gradient(135deg,var(--accent),var(--accent-2)); border:0; color:#0b0f18;">Liên hệ</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- About -->
+  <section id="about" class="container">
+    <h2 class="section-title">Giới thiệu</h2>
+    <hr class="section-hr"/>
+    <div class="row g-4 align-items-stretch">
+      <div class="col-md-5" data-animate>
+        <img class="about-img shadow-soft" src="IMG/aodenquanxanh.jpg" alt=""/>  
+      </div>
+      <div class="col-md-7" data-animate>
+        <div class="about-card p-4 p-lg-5 h-100">
+          <h3 class="mb-3" style="font-family:'Grenze Gotisch', serif; color:var(--brand)">Xin chào! Mình là Long — sinh viên FPT Arena Multimedia</h3>
+          <p class="mb-3">Là một người đam mê thiết kế đồ hoạ, mình tin rằng <em>visual</em> tốt phải giải quyết được vấn đề thật của thương hiệu và người dùng. Mình hứng thú với nhận diện thương hiệu, bố cục ấn phẩm in ấn, thiết kế poster và những dự án kết hợp typo + ảnh chụp. Mục tiêu của mình trong giai đoạn 2025 là mở rộng <strong>branding</strong>, làm việc với nhóm đa ngành, và nâng cấp kỹ năng <strong>art direction</strong>.</p>
+          <div class="d-flex flex-wrap gap-2 mb-4">
+            <span class="chip">Brand Identity</span>
+            <span class="chip">Editorial Design</span>
+            <span class="chip">Poster / Key Visual</span>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-sm-6">
+              <h5 class="mb-2">Contact</h5>
+              <ul class="list-unstyled small text-secondary mb-0">
+                <li>Email: <a class="link-light" href="mailto:youremail@example.com">hhoanglong22886@gmail.com</a></li>
+                <li>Phone: <a class="link-light" href="tel:+84xxxxxxxxx">(+84) 819 442 660</a></li>
+                <li>Location: Quận 12, TP.HCM, Việt Nam</li>
+              </ul>
+            </div>
+            <div class="col-sm-6">
+              <h5 class="mb-2">Education</h5>
+              <div class="timeline">
+                <div class="tl-item">
+                  <strong>FPT Arena Multimedia</strong>
+                  <div class="small text-secondary">Chuyên ngành Thiết kế Đồ hoạ • 2025—2027</div>
+                </div>
+                <div class="tl-item">
+                  <strong>Khoá Brand Identity</strong>
+                  <div class="small text-secondary">Các workshop, seminar về logo/typography</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-12">
+              <h5 class="mb-2">Experience</h5>
+              <div class="timeline">
+                <div class="tl-item">
+                  <strong>Freelance Graphic Designer</strong>
+                  <div class="small text-secondary">Logo, key visual, poster cho dự án sinh viên (08/2024 - Hiện nay)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="container">
+    <h2 class="section-title">Software Skills</h2>
+    <hr class="section-hr"/>
+    <div class="row g-4" data-animate>
+      <div class="col-6 col-md-3 d-flex flex-column align-items-center gap-2">
+        <div class="skill-icon">
+          <!-- Adobe Photoshop (PS) minimal SVG -->
+          <svg width="28" height="28" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Adobe Photoshop">
+            <rect x="8" y="8" width="240" height="240" rx="40" fill="#001E36"/>
+            <text x="48" y="165" fill="#31A8FF" font-size="120" font-family="Arial Black, Arial, sans-serif">Ps</text>
+          </svg>
+        </div>
+        <small>Photoshop</small>
+      </div>
+      <div class="col-6 col-md-3 d-flex flex-column align-items-center gap-2">
+        <div class="skill-icon">
+          <!-- Adobe Illustrator (Ai) -->
+          <svg width="28" height="28" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Adobe Illustrator">
+            <rect x="8" y="8" width="240" height="240" rx="40" fill="#300"/>
+            <text x="60" y="165" fill="#FF9A00" font-size="120" font-family="Arial Black, Arial, sans-serif">Ai</text>
+          </svg>
+        </div>
+        <small>Illustrator</small>
+      </div>
+      <div class="col-6 col-md-3 d-flex flex-column align-items-center gap-2">
+        <div class="skill-icon">
+          <!-- Adobe Lightroom (Lr) -->
+          <svg width="28" height="28" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Adobe Lightroom">
+            <rect x="8" y="8" width="240" height="240" rx="40" fill="#001E36"/>
+            <text x="68" y="165" fill="#31A8FF" font-size="120" font-family="Arial Black, Arial, sans-serif">Lr</text>
+          </svg>
+        </div>
+        <small>Lightroom</small>
+      </div>
+      <div class="col-6 col-md-3 d-flex flex-column align-items-center gap-2">
+        <div class="skill-icon">
+          <!-- Figma -->
+          <svg width="28" height="28" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" aria-label="Figma">
+            <circle cx="96" cy="128" r="40" fill="#A259FF"/>
+            <circle cx="160" cy="56" r="40" fill="#F24E1E"/>
+            <circle cx="160" cy="128" r="40" fill="#FF7262"/>
+            <circle cx="160" cy="200" r="40" fill="#1ABCFE"/>
+            <rect x="56" y="16" width="80" height="80" rx="40" fill="#0ACF83"/>
+          </svg>
+        </div>
+        <small>Figma</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="container">
+    <h2 class="section-title">Projects</h2>
+    <hr class="section-hr"/>
+
+    <!-- Filter (optional) -->
+    <div class="d-flex flex-wrap gap-2 mb-3" data-animate>
+      <button class="btn btn-sm btn-outline-light rounded-pill" data-filter="all">Tất cả</button>
+      <button class="btn btn-sm btn-outline-light rounded-pill" data-filter="logo">Logo</button>
+      <button class="btn btn-sm btn-outline-light rounded-pill" data-filter="identity">Brand Identity</button>
+      <button class="btn btn-sm btn-outline-light rounded-pill" data-filter="poster">Poster</button>
+      <!-- <button class="btn btn-sm btn-outline-light rounded-pill" data-filter="uiux">UI/UX</button> -->
+    </div>
+
+    <div class="gallery" id="gallery" data-animate>
+      <!-- Mỗi item: dùng data-category để filter; src hiện để demo, thay bằng ảnh dự án của bạn -->
+      <a class="g-item" href="#" data-bs-toggle="modal" data-bs-target="#lightbox" data-full="https://i.pinimg.com/736x/01/42/6b/01426b019142b6212d936fc84bfde6b3.jpg" data-category="logo">
+        <img src="IMG/logocalmbrew.png" alt="Logo project" />
+        <span class="g-label">Logo • Calm Brew</span>
+      </a>
+      <a class="g-item" href="#" data-bs-toggle="modal" data-bs-target="#lightbox" data-full="https://images.unsplash.com/photo-1529336953121-4f3f7a1f4a3d?q=80&w=2000&auto=format&fit=crop" data-category="identity">
+        <img src="https://images.unsplash.com/photo-1529336953121-4f3f7a1f4a3d?q=80&w=900&auto=format&fit=crop" alt="Brand identity" />
+        <span class="g-label">Bộ nhận diện • Café</span>
+      </a>
+      <a class="g-item" href="#" data-bs-toggle="modal" data-bs-target="#lightbox" data-full="https://i.pinimg.com/736x/b6/69/84/b66984e46d7148f4385d6d95e3bb1f19.jpg" data-category="poster">
+        <img src="IMG/posterbimbimbap.png" alt="Poster" />
+        <span class="g-label">Poster • BimBimBap</span>
+      </a>
+      <a class="g-item" href="#" data-bs-toggle="modal" data-bs-target="#lightbox" data-full="https://i.pinimg.com/736x/c5/ea/c2/c5eac216c996c151e01682b7a6c0016c.jpg" data-category="poster">
+        <img src="IMG/comfort.png" alt="Event Poster" />
+        <span class="g-label">Poster • Comfort</span>
+      </a>
+      <a class="g-item" href="#" data-bs-toggle="modal" data-bs-target="#lightbox" data-full="https://images.unsplash.com/photo-1557683316-973673baf926?q=80&w=2000&auto=format&fit=crop" data-category="identity">
+        <img src="IMG/inan.png" alt="Stationery branding" />
+        <span class="g-label">Bộ nhận diện • CalmBrew</span>
+      </a>
+      <a class="g-item" href="#" data-bs-toggle="modal" data-bs-target="#lightbox" data-full="https://i.pinimg.com/736x/78/79/57/7879575fe601f866c1978adf83584504.jpg" data-category="logo">
+        <img src="IMG/logoDJ.png" alt="Logo marks" />
+        <span class="g-label">Logo • DJ Banana</span>
+      </a>
+      <a class="g-item" href="#" data-bs-toggle="modal" data-bs-target="#lightbox" data-full="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2000&auto=format&fit=crop" data-category="identity">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=900&auto=format&fit=crop" alt="Brand guide" />
+        <span class="g-label">Brand Guideline</span>
+      </a>
+      <a class="g-item" href="#" data-bs-toggle="modal" data-bs-target="#lightbox" data-full="https://i.pinimg.com/736x/97/f0/e3/97f0e3a3cbc638dd96b00acbecded1d7.jpg" data-category="poster">
+        <img src="IMG/comchien.jpg" alt="Typography poster" />
+        <span class="g-label">Cơm chiên • Poster</span>
+      </a>
+      <a class="g-item" href="#" data-bs-toggle="modal" data-bs-target="#lightbox" data-full="https://i.pinimg.com/736x/b8/a1/ff/b8a1ffccd45d5c36224807a50572fc34.jpg" data-category="poster">
+        <img src="IMG/CrisPhan.jpg" alt="Typography poster" />
+        <span class="g-label">CrisPhan • Poster</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Contact / Thank you -->
+  <section id="contact" class="thankyou text-center">
+    <div class="container" data-animate>
+      <h2 class="section-title">Thank You</h2>
+      <p class="text-secondary mb-4">Cảm ơn bạn đã xem portfolio của mình. Kết nối với mình qua các kênh dưới đây nhé!</p>
+      <div class="d-flex justify-content-center gap-3 mb-4">
+         <a class="contact-icon" href="https://www.instagram.com/imyong_159/" target="_blank" aria-label="Instagram">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="5" stroke="#cfe7ff" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" stroke="#cfe7ff" stroke-width="1.6"/><circle cx="17.5" cy="6.5" r="1.2" fill="#cfe7ff"/></svg>
+        </a>
+        <a class="contact-icon" href="https://www.behance.net/hoanglong1509" target="_blank" aria-label="Behance">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><text x="3" y="16" fill="#cfe7ff" font-size="12" font-family="Arial Black, Arial, sans-serif">Be</text></svg>
+        </a>
+        <a class="contact-icon" href="https://www.linkedin.com/in/long-nguy%E1%BB%85n-5976b5388/" target="_blank" aria-label="LinkedIn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="2" stroke="#cfe7ff" stroke-width="1.6"/><rect x="6" y="10" width="3" height="8" fill="#cfe7ff"/><circle cx="7.5" cy="7.5" r="1.2" fill="#cfe7ff"/><rect x="11" y="10" width="7" height="8" fill="#cfe7ff"/></svg>
+        </a>
+      </div>
+      <div class="small text-secondary">© 2025 Long — Portfolio. All rights reserved.</div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div class="modal fade" id="lightbox" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered lightbox-dialog"><!-- autosize dialog -->
+      <div class="modal-content" style="background:#0c111c;border:1px solid #223154">
+        <div class="modal-header border-0">
+          <h5 class="modal-title">Xem ảnh</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <img id="lightboxImg" src="" class="rounded-3" alt="Project full" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button id="scrollTop" class="scroll-top" aria-label="Lên đầu trang" title="Lên đầu trang" style="display:none">▲</button>
+
+  <script>
+    // ===== Preloader (1.5s) =====
+    document.documentElement.style.overflow = 'hidden';
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        document.getElementById('preloader').classList.add('hidden');
+        document.documentElement.style.overflow = '';
+      }, 1500);
+    });
+
+    // ===== Scroll reveal via IntersectionObserver =====
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(en=>{
+        if(en.isIntersecting){ en.target.classList.add('in-view'); io.unobserve(en.target); }
+      })
+    }, {threshold: .12});
+    document.querySelectorAll('[data-animate]').forEach(el=> io.observe(el));
+
+    // ===== Navbar active on click (Bootstrap ScrollSpy handles on scroll) =====
+    const navLinks = document.querySelectorAll('#mainNav .nav-link');
+    navLinks.forEach(l=> l.addEventListener('click', ()=>{
+      const bsCollapse = bootstrap.Collapse.getOrCreateInstance('#navContent');
+      bsCollapse.hide();
+    }));
+
+    // ===== Gallery Lightbox (autosize) =====
+    (function(){
+      const lightbox = document.getElementById('lightbox');
+      const imgEl = document.getElementById('lightboxImg');
+      const dialog = lightbox.querySelector('.modal-dialog');
+
+      function fitToViewport(){
+        if(!imgEl.naturalWidth) return;
+        const margin = 48; // khoảng cách an toàn
+        const vw = window.innerWidth  - margin;
+        const vh = window.innerHeight - margin;
+        const iw = imgEl.naturalWidth;
+        const ih = imgEl.naturalHeight;
+
+        const scale = Math.min(vw/iw, vh/ih, 1);  // không phóng quá kích thước gốc
+        const w = Math.round(iw * scale);
+        const h = Math.round(ih * scale);
+
+        // Set kích thước thật cho dialog và img để nền/khung ôm sát ảnh
+        dialog.style.width = w + 'px';
+        imgEl.style.width  = w + 'px';
+        imgEl.style.height = h + 'px';
+      }
+
+      lightbox.addEventListener('show.bs.modal', (e)=>{
+        const trigger = e.relatedTarget;
+        const full = trigger?.getAttribute('data-full');
+        if(!full) return;
+
+        // reset
+        imgEl.removeAttribute('src');
+        dialog.style.width = '';
+
+        // preload để lấy naturalWidth/Height
+        const loader = new Image();
+        loader.src = full;
+        loader.onload = () => {
+          imgEl.src = full;
+          fitToViewport();
+          window.addEventListener('resize', fitToViewport);
+        };
+      });
+
+      lightbox.addEventListener('hidden.bs.modal', ()=>{
+        window.removeEventListener('resize', fitToViewport);
+        imgEl.removeAttribute('src');
+        dialog.style.width = '';
+      });
+    })();
+
+    // ===== Gallery Filter =====
+    const filterButtons = document.querySelectorAll('[data-filter]');
+    const items = Array.from(document.querySelectorAll('#gallery .g-item'));
+    filterButtons.forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const cat = btn.getAttribute('data-filter');
+        filterButtons.forEach(b=> b.classList.remove('active'));
+        btn.classList.add('active');
+        items.forEach(it=>{
+          const show = (cat==='all') || it.dataset.category===cat;
+          it.style.display = show ? 'inline-block' : 'none';
+        });
+      });
+    });
+
+    // ===== Randomize gallery order and sizes (simple) =====
+    (function randomizeGallery(){
+      const g = document.getElementById('gallery');
+      const arr = Array.from(g.children);
+      // Shuffle
+      arr.sort(()=> Math.random() - .5).forEach(el=> g.appendChild(el));
+    })();
+
+    // ===== Scroll to top button =====
+    const scrollTopBtn = document.getElementById('scrollTop');
+    window.addEventListener('scroll', ()=>{
+      scrollTopBtn.style.display = window.scrollY > 700 ? 'block' : 'none';
+    });
+    scrollTopBtn.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+  </script>
+</body>
+</html>
